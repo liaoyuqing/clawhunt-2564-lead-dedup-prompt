@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""一键离线自检：编译 -> 数据一致性 -> Schema 回放 -> 单元测试 -> 准确率评测。
+"""一键离线自检：编译 -> 数据一致性 -> Schema 回放 -> 准确率 -> 请求完整性 -> 单元测试 -> 可复现性。
 
 全部步骤只读本地文件、不联网、不读任何凭据；末尾按步打印结果，最后一行是
 OFFLINE OK 或 OFFLINE FAIL，退出码 0 表示全绿。
@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
 PY = sys.executable
+STEPS = 7
 
 
 def _env() -> dict:
@@ -48,6 +49,10 @@ def count_py_files() -> int:
     return total
 
 
+def parse_accuracy(output: str) -> re.Match | None:
+    return re.search(r"final relation accuracy\s+(\d+)/(\d+) = ([0-9.]+)%", output)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="离线一键自检")
     parser.add_argument("--no-evidence", action="store_true", help="不写 evidence/ 日志")
@@ -55,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     evidence = not args.no_evidence
     results: list[tuple[str, bool, str]] = []
 
-    code, output = run_step("compileall", [PY, "-m", "compileall", "-q", "src", "tests", "scripts"], "compileall.log", evidence)
+    code, _ = run_step("compileall", [PY, "-m", "compileall", "-q", "src", "tests", "scripts"], "compileall.log", evidence)
     files = count_py_files()
     results.append(("compileall", code == 0, "%d 个 .py 文件" % files))
 
@@ -68,29 +73,46 @@ def main(argv: list[str] | None = None) -> int:
     replay_text = "SCHEMA REPLAY OK %s/%s" % replay.groups() if replay else "SCHEMA REPLAY FAIL"
     results.append(("schema replay", bool(replay), replay_text))
 
+    code, output = run_step("accuracy eval", [PY, "scripts/lead_dedup.py", "evaluate"], "accuracy.log", evidence)
+    accuracy = parse_accuracy(output)
+    acc_text = "%s/%s = %s%%" % accuracy.groups() if accuracy else "FAILED"
+    results.append(("accuracy eval", code == 0 and "ACCURACY OK" in output and accuracy is not None, acc_text))
+
+    code, output = run_step(
+        "request completeness",
+        [PY, "-m", "unittest", "discover", "-s", "tests", "-p", "test_request_completeness.py", "-v"],
+        "request-completeness.log",
+        evidence,
+    )
+    ran = re.search(r"Ran (\d+) tests?", output)
+    completeness_text = ("%s 个用例通过（30 对 x 两侧 8 字段 + 30 条请求字节）" % ran.group(1)) if (code == 0 and ran) else "FAILED"
+    results.append(("request completeness", code == 0 and bool(ran), completeness_text))
+
     code, output = run_step("unit tests", [PY, "-m", "unittest", "discover", "-s", "tests", "-v"], "unittest.log", evidence)
     ran = re.search(r"Ran (\d+) tests?", output)
     tests_text = ("%s 个用例通过" % ran.group(1)) if (code == 0 and ran) else "FAILED"
     results.append(("unit tests", code == 0, tests_text))
 
-    code, output = run_step("accuracy eval", [PY, "scripts/lead_dedup.py", "evaluate"], "accuracy.log", evidence)
-    accuracy = re.search(r"final relation accuracy\s+(\d+)/(\d+) = ([0-9.]+)%", output)
-    acc_text = "%s/%s = %s%%" % accuracy.groups() if accuracy else "FAILED"
-    results.append(("accuracy eval", code == 0 and "ACCURACY OK" in output, acc_text))
+    code, output = run_step("determinism", [PY, "scripts/determinism_check.py"], "determinism.log", evidence)
+    determinism = re.search(r"DETERMINISM OK \(2 runs identical, (\d+) pairs, sha256=([0-9a-f]{8,})\)", output)
+    determinism_text = ("2 runs identical (%s pairs, sha256 %s)" % (determinism.group(1), determinism.group(2)[:12])) if determinism else "FAILED"
+    results.append(("determinism", code == 0 and determinism is not None, determinism_text))
 
     print("")
     lines = []
     for index, (name, ok, detail) in enumerate(results, start=1):
-        line = "step %d/5 %-14s %-4s %s" % (index, name, "OK" if ok else "FAIL", detail)
+        line = "step %d/%d %-19s %-4s %s" % (index, STEPS, name, "OK" if ok else "FAIL", detail)
         print(line)
         lines.append(line)
 
     passed = sum(1 for _, ok, _ in results if ok)
-    summary = "OFFLINE %s (%d/5 steps, 30 samples, schema %s, accuracy %s)" % (
+    summary = "OFFLINE %s (%d/%d steps, 30 samples, schema %s, accuracy %s, determinism %s)" % (
         "OK" if passed == len(results) else "FAIL",
         passed,
+        STEPS,
         results[2][2].replace("SCHEMA REPLAY OK ", ""),
-        results[4][2],
+        results[3][2],
+        "2 runs identical" if results[6][1] else "FAIL",
     )
     print("")
     print(summary)

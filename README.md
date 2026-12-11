@@ -13,19 +13,21 @@
 
 ```bash
 pip install -r requirements.txt
-python scripts/run_offline.py      # 编译 + 数据一致性 + Schema 回放 + 52 个用例 + 准确率评测
+python scripts/run_offline.py      # 编译 + 数据一致性 + Schema 回放 + 准确率 + 请求完整性 + 56 个用例 + 可复现性
 ```
 
 实测输出（本轮 `evidence/run-offline.log` 同源）：
 
 ```text
-step 1/5 compileall     OK   19 个 .py 文件
-step 2/5 data check     OK   DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)
-step 3/5 schema replay  OK   SCHEMA REPLAY OK (30/30)
-step 4/5 unit tests     OK   52 个用例通过
-step 5/5 accuracy eval  OK   29/30 = 96.67%
+step 1/7 compileall          OK   21 个 .py 文件
+step 2/7 data check          OK   DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)
+step 3/7 schema replay       OK   SCHEMA REPLAY OK 30/30
+step 4/7 accuracy eval       OK   29/30 = 96.67%
+step 5/7 request completeness OK   4 个用例通过（30 对 x 两侧 8 字段 + 30 条请求字节）
+step 6/7 unit tests          OK   56 个用例通过
+step 7/7 determinism         OK   2 runs identical (30 pairs, sha256 018340647de9)
 
-OFFLINE OK (5/5 steps, 30 samples, schema 30/30, accuracy 29/30 = 96.67%)
+OFFLINE OK (7/7 steps, 30 samples, schema 30/30, accuracy 29/30 = 96.67%, determinism 2 runs identical)
 ```
 
 分步命令：
@@ -35,6 +37,7 @@ python scripts/lead_dedup.py validate      # 30 对 Schema 回放，末行 SCHEM
 python scripts/lead_dedup.py evaluate      # 准确率评测，末行 ACCURACY OK；运行记录写入 evidence/accuracy-run.json
 python scripts/lead_dedup.py demo --candidate cand-0029   # 单对：请求 / 模拟响应 / 后置校验全链路
 python scripts/build_samples.py --check    # 样例与标注是否与生成器一致
+python scripts/determinism_check.py        # 两次独立运行逐字节比对，末行 DETERMINISM OK (..., sha256=...)
 ```
 
 ## 目录
@@ -54,8 +57,9 @@ python scripts/build_samples.py --check    # 样例与标注是否与生成器�
 | `src/lead_dedup/evaluate.py` | 30 对回归评测、混淆矩阵、运行记录 |
 | `src/lead_dedup/privacy.py` | 手机号 / 邮箱 / 身份证号识别与联系人键识别 |
 | `scripts/build_samples.py` | 30 对样例与标注的生成器（`--check` 比对） |
-| `scripts/run_offline.py` | 一键离线自检，5 步全绿才 `OFFLINE OK` |
-| `tests/` | 6 个测试文件、52 个用例 |
+| `scripts/run_offline.py` | 一键离线自检，7 步全绿才 `OFFLINE OK` |
+| `scripts/determinism_check.py` | 可复现性检查：两次评测 / 两次请求构建 / 两次 stdout 逐字节比对 |
+| `tests/` | 7 个测试文件、56 个用例 |
 | `docs/checks/ac-matrix.md` | AC1–AC4 与代码 / 证据 / 实测值对照 |
 | `evidence/` | 本轮真实运行日志与准确率记录 |
 
@@ -91,7 +95,10 @@ python scripts/build_samples.py --check    # 样例与标注是否与生成器�
 | 后置校验降级 | 1 条（`cand-0029`，same_entity → uncertain） | `evidence/accuracy-run.json` 的 `adjusted_candidates` |
 | 请求含个人信息 | 0 条 | `evidence/accuracy.log` 的 `pii hits in requests 0` |
 | 删除记录 / 已执行动作 | 0 / 0 | 同上 `records deleted 0 / actions applied 0` |
-| 单元测试 | 52 个用例 | `evidence/unittest.log` |
+| 单元测试 | 56 个用例 | `evidence/unittest.log` |
+| 请求字段完整性 | 30 对 × 两侧 8 字段逐字段相等，30 条请求字节数与运行记录一致 | `tests/test_request_completeness.py`、`evidence/request-completeness.log` |
+| 可复现性（同一进程两次评测） | 运行记录 JSON 逐字节相同，sha256 `01834064…` | `evidence/determinism.log` |
+| 可复现性（两次 stdout） | `evaluate` 与 `demo --candidate cand-0029` 各自两次输出相同 | 同上 |
 | 唯一漏判 | `cand-0003`（label=same_entity，pred=affiliated） | `evidence/accuracy.log` |
 
 漏判原因：该对是同一代码的名称变更，模型看不到代码，只能依据名称差异；把「同字号不同名」保守判为 affiliated 反而不会误合并，因此按现状保留，并在正文与本文档里如实记录。

@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +21,24 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 PAIRS_PATH = REPO_ROOT / "data" / "pairs.jsonl"
 LABELS_PATH = REPO_ROOT / "data" / "labels.jsonl"
 ACCURACY_FLOOR = 0.80
+
+
+def resolve_generated_at(value: str | None = None) -> str:
+    """固定运行记录里的 generated_at，让两次独立运行可以逐字节比对。
+
+    优先级：显式参数 > 环境变量 SOURCE_DATE_EPOCH（可复现构建的通用约定）>
+    当前 UTC 时间。固定的只是时间戳字段，其余字段一律按实际运行结果写入。
+    """
+    if value:
+        return str(value)
+    epoch = os.environ.get("SOURCE_DATE_EPOCH", "").strip()
+    if epoch:
+        try:
+            seconds = int(epoch)
+        except ValueError as exc:
+            raise ValueError("SOURCE_DATE_EPOCH 必须是整数秒，实际为 %r" % epoch) from exc
+        return datetime.fromtimestamp(seconds, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def load_labels(path: str | Path | None = None) -> dict[str, dict]:
@@ -68,6 +87,7 @@ def evaluate(
     endpoint=None,
     schema: dict | None = None,
     record_path: str | Path | None = None,
+    generated_at: str | None = None,
 ) -> dict:
     pairs = load_pairs(pairs_path or PAIRS_PATH)
     labels = load_labels(labels_path or LABELS_PATH)
@@ -103,7 +123,7 @@ def evaluate(
             }
 
     result = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": resolve_generated_at(generated_at),
         "task": "lead_dedup",
         "prompt_version": PROMPT_VERSION,
         "model": MODEL_NAME,

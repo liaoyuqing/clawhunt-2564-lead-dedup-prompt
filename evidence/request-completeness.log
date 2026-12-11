@@ -1,0 +1,12 @@
+== request completeness ==
+command: python -m unittest discover -s tests -p test_request_completeness.py -v
+
+test_request_bytes_match_the_recorded_run (test_request_completeness.RequestCompletenessTest.test_request_bytes_match_the_recorded_run) ... ok
+test_same_pair_built_twice_is_byte_identical (test_request_completeness.RequestCompletenessTest.test_same_pair_built_twice_is_byte_identical) ... ok
+test_sent_user_message_carries_the_projected_payload (test_request_completeness.RequestCompletenessTest.test_sent_user_message_carries_the_projected_payload) ... ok
+test_side_payload_keeps_every_field_unchanged (test_request_completeness.RequestCompletenessTest.test_side_payload_keeps_every_field_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.045s
+
+OK

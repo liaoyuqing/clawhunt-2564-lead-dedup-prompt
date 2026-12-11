@@ -1,7 +1,9 @@
-step 1/5 compileall     OK   19 个 .py 文件
-step 2/5 data check     OK   DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)
-step 3/5 schema replay  OK   SCHEMA REPLAY OK 30/30
-step 4/5 unit tests     OK   52 个用例通过
-step 5/5 accuracy eval  OK   29/30 = 96.67%
+step 1/7 compileall          OK   21 个 .py 文件
+step 2/7 data check          OK   DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)
+step 3/7 schema replay       OK   SCHEMA REPLAY OK 30/30
+step 4/7 accuracy eval       OK   29/30 = 96.67%
+step 5/7 request completeness OK   4 个用例通过（30 对 x 两侧 8 字段 + 30 条请求字节）
+step 6/7 unit tests          OK   56 个用例通过
+step 7/7 determinism         OK   2 runs identical (30 pairs, sha256 018340647de9)
 
-OFFLINE OK (5/5 steps, 30 samples, schema 30/30, accuracy 29/30 = 96.67%)
+OFFLINE OK (7/7 steps, 30 samples, schema 30/30, accuracy 29/30 = 96.67%, determinism 2 runs identical)

@@ -60,6 +60,10 @@ test_contact_keys_are_dropped_not_sent (test_privacy.PrivacyTest.test_contact_ke
 test_pii_smuggled_into_scope_summary_fails_closed (test_privacy.PrivacyTest.test_pii_smuggled_into_scope_summary_fails_closed) ... ok
 test_request_shape (test_privacy.PrivacyTest.test_request_shape) ... ok
 test_thirty_requests_have_no_pii (test_privacy.PrivacyTest.test_thirty_requests_have_no_pii) ... ok
+test_request_bytes_match_the_recorded_run (test_request_completeness.RequestCompletenessTest.test_request_bytes_match_the_recorded_run) ... ok
+test_same_pair_built_twice_is_byte_identical (test_request_completeness.RequestCompletenessTest.test_same_pair_built_twice_is_byte_identical) ... ok
+test_sent_user_message_carries_the_projected_payload (test_request_completeness.RequestCompletenessTest.test_sent_user_message_carries_the_projected_payload) ... ok
+test_side_payload_keeps_every_field_unchanged (test_request_completeness.RequestCompletenessTest.test_side_payload_keeps_every_field_unchanged) ... ok
 test_every_pair_gets_review_action (test_schema_replay.SchemaReplayTest.test_every_pair_gets_review_action) ... ok
 test_example_output_passes_schema_and_postcheck (test_schema_replay.SchemaReplayTest.test_example_output_passes_schema_and_postcheck) ... ok
 test_schema_rejects_confidence_out_of_range (test_schema_replay.SchemaReplayTest.test_schema_rejects_confidence_out_of_range) ... ok
@@ -71,6 +75,6 @@ test_thirty_pairs_all_pass_schema (test_schema_replay.SchemaReplayTest.test_thir
 test_thirty_pairs_have_no_semantic_defect (test_schema_replay.SchemaReplayTest.test_thirty_pairs_have_no_semantic_defect) ... ok
 
 ----------------------------------------------------------------------
-Ran 52 tests in 0.202s
+Ran 56 tests in 0.394s
 
 OK

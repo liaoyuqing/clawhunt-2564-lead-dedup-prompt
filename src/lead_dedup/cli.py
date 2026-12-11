@@ -48,7 +48,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_evaluate(args: argparse.Namespace) -> int:
-    result = evaluate(record_path=args.record or None)
+    result = evaluate(record_path=args.record or None, generated_at=getattr(args, "generated_at", None))
     print(format_report(result))
     if result["accuracy"]["passed"]:
         record = Path(args.record or DEFAULT_RECORD).resolve()
@@ -104,6 +104,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     evaluate_cmd = sub.add_parser("evaluate", help="30 对准确率评测")
     evaluate_cmd.add_argument("--record", default=str(DEFAULT_RECORD))
+    evaluate_cmd.add_argument(
+        "--generated-at",
+        default=None,
+        help="固定运行记录里的 generated_at（UTC ISO8601），用于两次运行逐字节比对；"
+        "未给时读环境变量 SOURCE_DATE_EPOCH，再退化为当前时间",
+    )
     evaluate_cmd.set_defaults(func=cmd_evaluate)
 
     demo = sub.add_parser("demo", help="单对全链路演示")

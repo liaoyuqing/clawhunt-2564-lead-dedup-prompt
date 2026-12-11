@@ -1,0 +1,11 @@
+== determinism ==
+command: python scripts/determinism_check.py
+
+== determinism check ==
+fixed generated_at 2026-01-01T00:00:00Z | pairs 30 | python 3.13.16
+evaluate() x2        IDENTICAL  rows 30  sha256 018340647de9c82e9fc138d4cfebc345f309ee6290ef1c5aac305d9ad0144078
+evaluate stdout x2   IDENTICAL  记录 17541 字节
+build_request x2      IDENTICAL  30 对 x 2 次 = 60 条请求
+demo stdout x2        IDENTICAL
+
+DETERMINISM OK (2 runs identical, 30 pairs, sha256=018340647de9c82e9fc138d4cfebc345f309ee6290ef1c5aac305d9ad0144078)
