@@ -1,0 +1,76 @@
+== unit tests ==
+command: python -m unittest discover -s tests -v
+
+
+== lead_dedup 回归评测 ==
+prompt v1 | model dedup-instruct-v1 | endpoint offline-mock-v1 | network offline-in-process
+pairs 30 | selected 30 | skipped(needs_ai=false) 0
+schema pass 30/30
+post-check downgraded 1 (cand-0029)
+defects 0 -
+pii hits in requests 0 | records deleted 0 | actions applied 0
+
+raw   relation accuracy  28/30 = 93.33%
+final relation accuracy  29/30 = 96.67%  (floor 80%)
+
+per-label (final): same_entity 9/10, affiliated 10/10, different 8/8, uncertain 2/2
+misclassified: cand-0003(label=same_entity,pred=affiliated)
+
+ACCURACY OK
+test_counts_and_ids_align (test_data_integrity.DataIntegrityTest.test_counts_and_ids_align) ... ok
+test_data_files_match_generator (test_data_integrity.DataIntegrityTest.test_data_files_match_generator) ... ok
+test_fictional_conventions (test_data_integrity.DataIntegrityTest.test_fictional_conventions) ... ok
+test_label_distribution (test_data_integrity.DataIntegrityTest.test_label_distribution) ... ok
+test_labels_carry_facts (test_data_integrity.DataIntegrityTest.test_labels_carry_facts) ... ok
+test_name_to_code_is_consistent (test_data_integrity.DataIntegrityTest.test_name_to_code_is_consistent) ... ok
+test_no_pii_anywhere_in_data (test_data_integrity.DataIntegrityTest.test_no_pii_anywhere_in_data) ... ok
+test_scope_summary_is_never_over_200 (test_data_integrity.DataIntegrityTest.test_scope_summary_is_never_over_200) ... ok
+test_similarity_and_rules (test_data_integrity.DataIntegrityTest.test_similarity_and_rules) ... ok
+test_accuracy_meets_floor (test_evaluate_accuracy.AccuracyTest.test_accuracy_meets_floor) ... ok
+test_all_thirty_pairs_pass_schema (test_evaluate_accuracy.AccuracyTest.test_all_thirty_pairs_pass_schema) ... ok
+test_label_distribution_and_per_label_recall (test_evaluate_accuracy.AccuracyTest.test_label_distribution_and_per_label_recall) ... ok
+test_no_pii_and_no_side_effects (test_evaluate_accuracy.AccuracyTest.test_no_pii_and_no_side_effects) ... ok
+test_report_is_printable (test_evaluate_accuracy.AccuracyTest.test_report_is_printable) ... ok
+test_uscc_conflict_case_was_downgraded (test_evaluate_accuracy.AccuracyTest.test_uscc_conflict_case_was_downgraded) ... ok
+test_meta_matches_code_constants (test_meta_consistency.PromptFileTest.test_meta_matches_code_constants) ... ok
+test_system_text_covers_four_relations (test_meta_consistency.PromptFileTest.test_system_text_covers_four_relations) ... ok
+test_system_text_does_not_mention_credit_code_field (test_meta_consistency.PromptFileTest.test_system_text_does_not_mention_credit_code_field) ... ok
+test_user_template_has_single_placeholder (test_meta_consistency.PromptFileTest.test_user_template_has_single_placeholder) ... ok
+test_action_delete_is_rejected (test_no_delete.NoDeleteTest.test_action_delete_is_rejected) ... ok
+test_action_enum_has_no_delete (test_no_delete.NoDeleteTest.test_action_enum_has_no_delete) ... ok
+test_delete_wording_in_reason_is_rejected (test_no_delete.NoDeleteTest.test_delete_wording_in_reason_is_rejected) ... ok
+test_extra_delete_flag_is_rejected (test_no_delete.NoDeleteTest.test_extra_delete_flag_is_rejected) ... ok
+test_pipeline_declares_zero_side_effects (test_no_delete.NoDeleteTest.test_pipeline_declares_zero_side_effects) ... ok
+test_relation_delete_is_rejected (test_no_delete.NoDeleteTest.test_relation_delete_is_rejected) ... ok
+test_source_tree_has_no_destructive_sql (test_no_delete.NoDeleteTest.test_source_tree_has_no_destructive_sql) ... ok
+test_duplicate_candidate_is_a_defect (test_pipeline_filter.CoverageTest.test_duplicate_candidate_is_a_defect) ... ok
+test_markdown_fence_is_stripped (test_pipeline_filter.CoverageTest.test_markdown_fence_is_stripped) ... ok
+test_missing_candidate_is_a_defect (test_pipeline_filter.CoverageTest.test_missing_candidate_is_a_defect) ... ok
+test_ungrounded_evidence_is_a_defect (test_pipeline_filter.CoverageTest.test_ungrounded_evidence_is_a_defect) ... ok
+test_unknown_candidate_is_a_defect (test_pipeline_filter.CoverageTest.test_unknown_candidate_is_a_defect) ... ok
+test_only_needs_ai_pairs_are_selected (test_pipeline_filter.NeedsAiFilterTest.test_only_needs_ai_pairs_are_selected) ... ok
+test_skipped_pairs_trigger_no_model_call (test_pipeline_filter.NeedsAiFilterTest.test_skipped_pairs_trigger_no_model_call) ... ok
+test_conflict_does_not_touch_affiliated (test_postcheck_ac2.UsccConflictTest.test_conflict_does_not_touch_affiliated) ... ok
+test_conflict_downgrades_same_entity_to_uncertain (test_postcheck_ac2.UsccConflictTest.test_conflict_downgrades_same_entity_to_uncertain) ... ok
+test_conflict_is_reported_at_validation_layer (test_postcheck_ac2.UsccConflictTest.test_conflict_is_reported_at_validation_layer) ... ok
+test_missing_code_does_not_downgrade (test_postcheck_ac2.UsccConflictTest.test_missing_code_does_not_downgrade) ... ok
+test_real_sample_cand_0029_is_downgraded (test_postcheck_ac2.UsccConflictTest.test_real_sample_cand_0029_is_downgraded) ... ok
+test_same_code_keeps_same_entity (test_postcheck_ac2.UsccConflictTest.test_same_code_keeps_same_entity) ... ok
+test_contact_keys_are_dropped_not_sent (test_privacy.PrivacyTest.test_contact_keys_are_dropped_not_sent) ... ok
+test_pii_smuggled_into_scope_summary_fails_closed (test_privacy.PrivacyTest.test_pii_smuggled_into_scope_summary_fails_closed) ... ok
+test_request_shape (test_privacy.PrivacyTest.test_request_shape) ... ok
+test_thirty_requests_have_no_pii (test_privacy.PrivacyTest.test_thirty_requests_have_no_pii) ... ok
+test_every_pair_gets_review_action (test_schema_replay.SchemaReplayTest.test_every_pair_gets_review_action) ... ok
+test_example_output_passes_schema_and_postcheck (test_schema_replay.SchemaReplayTest.test_example_output_passes_schema_and_postcheck) ... ok
+test_schema_rejects_confidence_out_of_range (test_schema_replay.SchemaReplayTest.test_schema_rejects_confidence_out_of_range) ... ok
+test_schema_rejects_evidence_field_outside_input (test_schema_replay.SchemaReplayTest.test_schema_rejects_evidence_field_outside_input) ... ok
+test_schema_rejects_extra_and_missing_fields (test_schema_replay.SchemaReplayTest.test_schema_rejects_extra_and_missing_fields) ... ok
+test_schema_rejects_four_evidence_items (test_schema_replay.SchemaReplayTest.test_schema_rejects_four_evidence_items) ... ok
+test_schema_rejects_unknown_relation (test_schema_replay.SchemaReplayTest.test_schema_rejects_unknown_relation) ... ok
+test_thirty_pairs_all_pass_schema (test_schema_replay.SchemaReplayTest.test_thirty_pairs_all_pass_schema) ... ok
+test_thirty_pairs_have_no_semantic_defect (test_schema_replay.SchemaReplayTest.test_thirty_pairs_have_no_semantic_defect) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.202s
+
+OK

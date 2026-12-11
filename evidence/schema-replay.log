@@ -1,0 +1,37 @@
+== schema replay ==
+command: python scripts/lead_dedup.py validate
+
+candidate_id  schema  relation      action  evidence  defects
+cand-0001     pass    same_entity   merge   2         -
+cand-0002     pass    same_entity   merge   2         -
+cand-0003     pass    affiliated    link    2         -
+cand-0004     pass    same_entity   merge   2         -
+cand-0005     pass    same_entity   merge   2         -
+cand-0006     pass    same_entity   merge   2         -
+cand-0007     pass    same_entity   merge   2         -
+cand-0008     pass    same_entity   merge   1         -
+cand-0009     pass    same_entity   merge   2         -
+cand-0010     pass    same_entity   merge   2         -
+cand-0011     pass    affiliated    link    2         -
+cand-0012     pass    affiliated    link    2         -
+cand-0013     pass    affiliated    link    2         -
+cand-0014     pass    affiliated    link    2         -
+cand-0015     pass    affiliated    link    2         -
+cand-0016     pass    affiliated    link    2         -
+cand-0017     pass    affiliated    link    2         -
+cand-0018     pass    affiliated    link    2         -
+cand-0019     pass    affiliated    link    2         -
+cand-0020     pass    affiliated    link    2         -
+cand-0021     pass    different     keep    3         -
+cand-0022     pass    different     keep    2         -
+cand-0023     pass    different     keep    3         -
+cand-0024     pass    different     keep    3         -
+cand-0025     pass    different     keep    3         -
+cand-0026     pass    different     keep    3         -
+cand-0027     pass    different     keep    3         -
+cand-0028     pass    different     keep    3         -
+cand-0029     pass    uncertain     ask     2         -
+cand-0030     pass    uncertain     ask     2         -
+
+pairs 30 | skipped(needs_ai=false) 0 | schema pass 30/30
+SCHEMA REPLAY OK (30/30)

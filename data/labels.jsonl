@@ -1,0 +1,30 @@
+{"candidate_id": "cand-0001", "label": "same_entity", "fact": "两侧统一社会信用代码相同，是同一主体在两个来源渠道的重复录入。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0002", "label": "same_entity", "fact": "同一代码；规模字段分别取自 2024 与 2025 年报口径，属同一主体的字段漂移。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0003", "label": "same_entity", "fact": "同一代码；2025 年名称由「厦门榕岸建材贸易有限公司」变更为「厦门榕岸建材有限公司」，登记事项未变。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0004", "label": "same_entity", "fact": "同一代码；一名为工商全称、一名为行政区划置于括号的常用写法，归一后完全一致。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0005", "label": "same_entity", "fact": "同一代码；城市字段一为地级市、一为区级，属录入粒度差异。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0006", "label": "same_entity", "fact": "同一代码；登记名称尾部有多余空格，归一后可对齐。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0007", "label": "same_entity", "fact": "同一代码；一侧经营范围摘要被截断，主体信息一致。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0008", "label": "same_entity", "fact": "同一代码；一侧缺官网域名，属渠道采集字段缺失。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0009", "label": "same_entity", "fact": "同一代码；行业字段一为「环保科技」、一为「环境工程」，属分类口径差异。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0010", "label": "same_entity", "fact": "同一代码；一侧规模字段为空，其余登记信息一致。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0011", "label": "affiliated", "fact": "母子公司：控股集团持有冷链物流公司 100% 股权，二者为不同法人。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0012", "label": "affiliated", "fact": "分公司：泉州分公司为厦门星澜智造科技有限公司的分支机构，不具备独立法人资格。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0013", "label": "affiliated", "fact": "同一集团：文化旅游公司为实业集团控股 90% 的子公司。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0014", "label": "affiliated", "fact": "母子公司：食品加工公司由农业科技公司全资设立，共享农产品供应链。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0015", "label": "affiliated", "fact": "分支机构：南昌办事处为漳州泓砾建材有限公司的派出机构，无独立法人。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0016", "label": "affiliated", "fact": "控股子公司：信息技术公司由数据服务公司控股 70%，官网为同品牌不同站点。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0017", "label": "affiliated", "fact": "兄弟公司：同受栖云投资控股，两个法人分别经营网络科技与文化传播。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0018", "label": "affiliated", "fact": "关联公司：同一实际控制人分别在厦门、福州设立的兄弟公司，彼此无股权关系。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0019", "label": "affiliated", "fact": "区域子公司：深圳公司由厦门公司全资设立，共用官网，属同一集团。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0020", "label": "affiliated", "fact": "母子公司：环境工程公司由环保集团控股 80%，承接集团工程施工业务。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0021", "label": "different", "fact": "不同主体：同城不同行业、无股权关系，仅因同城名录与召回阈值被召回。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0022", "label": "different", "fact": "不同主体：两地字号相同的商贸企业与建材企业，无股权或品牌授权关系。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0023", "label": "different", "fact": "不同主体：砚川与砚州是两家无关企业，名称同音不同字。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0024", "label": "different", "fact": "不同主体：同城两家使用相同字号「汀兰」的独立企业，无股权与品牌授权关系。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0025", "label": "different", "fact": "不同主体：同城同业、字号相同的两家独立企业，股东与商标均无交集，仅名称后缀不同。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0026", "label": "different", "fact": "不同主体：泓砾与泓砺为形近字的两个独立企业，无关联。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0027", "label": "different", "fact": "不同主体：同城同业的两家独立机械企业，字号不同、无股权关系。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0028", "label": "different", "fact": "不同主体：织云与栖云为形近字的两个独立企业，同城同业但无关联。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0029", "label": "uncertain", "fact": "信用代码冲突：两侧名称与官网一致，但代码不同——第三方名录把另一主体的代码串入本条，必须人工核对后才可合并。", "annotated_by": "manual-baseline-v1"}
+{"candidate_id": "cand-0030", "label": "uncertain", "fact": "信息不足：一侧仅有名称与来源渠道，城市、行业、官网、经营范围均缺失，无法判定。", "annotated_by": "manual-baseline-v1"}

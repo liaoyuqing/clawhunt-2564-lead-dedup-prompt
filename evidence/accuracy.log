@@ -1,0 +1,19 @@
+== accuracy eval ==
+command: python scripts/lead_dedup.py evaluate
+
+== lead_dedup 回归评测 ==
+prompt v1 | model dedup-instruct-v1 | endpoint offline-mock-v1 | network offline-in-process
+pairs 30 | selected 30 | skipped(needs_ai=false) 0
+schema pass 30/30
+post-check downgraded 1 (cand-0029)
+defects 0 -
+pii hits in requests 0 | records deleted 0 | actions applied 0
+
+raw   relation accuracy  28/30 = 93.33%
+final relation accuracy  29/30 = 96.67%  (floor 80%)
+
+per-label (final): same_entity 9/10, affiliated 10/10, different 8/8, uncertain 2/2
+misclassified: cand-0003(label=same_entity,pred=affiliated)
+
+ACCURACY OK
+record: evidence/accuracy-run.json

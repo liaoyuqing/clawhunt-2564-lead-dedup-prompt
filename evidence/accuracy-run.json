@@ -1,0 +1,712 @@
+{
+  "generated_at": "2026-12-11T14:14:17Z",
+  "task": "lead_dedup",
+  "prompt_version": "v1",
+  "model": "dedup-instruct-v1",
+  "endpoint": "offline-mock-v1",
+  "network": "offline-in-process",
+  "counts": {
+    "pairs": 30,
+    "selected": 30,
+    "skipped_needs_ai_false": 0,
+    "schema_pass": 30,
+    "adjusted": 1,
+    "defect_codes": [],
+    "pii_hits_total": 0,
+    "records_deleted": 0,
+    "applied_actions": 0
+  },
+  "accuracy": {
+    "raw": {
+      "correct": 28,
+      "total": 30,
+      "value": 0.9333
+    },
+    "final": {
+      "correct": 29,
+      "total": 30,
+      "value": 0.9667
+    },
+    "floor": 0.8,
+    "passed": true
+  },
+  "adjusted_candidates": [
+    "cand-0029"
+  ],
+  "by_label": {
+    "same_entity": {
+      "total": 10,
+      "correct": 9
+    },
+    "affiliated": {
+      "total": 10,
+      "correct": 10
+    },
+    "different": {
+      "total": 8,
+      "correct": 8
+    },
+    "uncertain": {
+      "total": 2,
+      "correct": 2
+    }
+  },
+  "confusion": {
+    "same_entity": {
+      "same_entity": 9,
+      "affiliated": 1,
+      "different": 0,
+      "uncertain": 0
+    },
+    "affiliated": {
+      "same_entity": 0,
+      "affiliated": 10,
+      "different": 0,
+      "uncertain": 0
+    },
+    "different": {
+      "same_entity": 0,
+      "affiliated": 0,
+      "different": 8,
+      "uncertain": 0
+    },
+    "uncertain": {
+      "same_entity": 0,
+      "affiliated": 0,
+      "different": 0,
+      "uncertain": 2
+    }
+  },
+  "rows": [
+    {
+      "candidate_id": "cand-0001",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4354,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0002",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4333,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0003",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.84,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4274,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": false,
+      "final_correct": false
+    },
+    {
+      "candidate_id": "cand-0004",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4294,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0005",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4273,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0006",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4241,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0007",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4217,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0008",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.93,
+      "suggested_action": "merge",
+      "evidence_items": 1,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4214,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0009",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4226,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0010",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "same_entity",
+      "confidence": 0.95,
+      "suggested_action": "merge",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": false,
+      "defects": [],
+      "request_bytes": 4278,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "same_entity",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0011",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.83,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4139,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0012",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.94,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4347,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0013",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.83,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4161,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0014",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.77,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4176,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0015",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.94,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4267,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0016",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.77,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4150,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0017",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.77,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4157,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0018",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.82,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4246,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0019",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.82,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4313,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0020",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "affiliated",
+      "final_relation": "affiliated",
+      "confidence": 0.83,
+      "suggested_action": "link",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4199,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "affiliated",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0021",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.86,
+      "suggested_action": "keep",
+      "evidence_items": 3,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4201,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0022",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.58,
+      "suggested_action": "keep",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4123,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0023",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.72,
+      "suggested_action": "keep",
+      "evidence_items": 3,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4188,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0024",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.86,
+      "suggested_action": "keep",
+      "evidence_items": 3,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4100,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0025",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.72,
+      "suggested_action": "keep",
+      "evidence_items": 3,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4178,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0026",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.72,
+      "suggested_action": "keep",
+      "evidence_items": 3,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4197,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0027",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.72,
+      "suggested_action": "keep",
+      "evidence_items": 3,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4198,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0028",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "different",
+      "final_relation": "different",
+      "confidence": 0.72,
+      "suggested_action": "keep",
+      "evidence_items": 3,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4201,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "different",
+      "raw_correct": true,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0029",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "same_entity",
+      "final_relation": "uncertain",
+      "confidence": 0.5,
+      "suggested_action": "ask",
+      "evidence_items": 2,
+      "adjusted": true,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 4283,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "uncertain",
+      "raw_correct": false,
+      "final_correct": true
+    },
+    {
+      "candidate_id": "cand-0030",
+      "schema_ok": true,
+      "ok": true,
+      "raw_relation": "uncertain",
+      "final_relation": "uncertain",
+      "confidence": 0.42,
+      "suggested_action": "ask",
+      "evidence_items": 2,
+      "adjusted": false,
+      "uscc_conflict": true,
+      "defects": [],
+      "request_bytes": 3969,
+      "dropped_fields": [
+        "uscc"
+      ],
+      "pii_hits": 0,
+      "label": "uncertain",
+      "raw_correct": true,
+      "final_correct": true
+    }
+  ]
+}

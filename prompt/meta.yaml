@@ -1,0 +1,54 @@
+# lead_dedup 提示词元数据 v1
+# 与 src/lead_dedup/constants.py 逐项一致：tests/test_meta_consistency.py 会比对，改一处必须改两处。
+prompt_id: lead_dedup
+version: v1
+task: 线索查重：模糊候选对的 AI 同主体判定
+updated: 2026-12-11
+
+runtime:
+  entry: prompt/lead_dedup_v1.md
+  loader: src/lead_dedup/request_builder.py::load_prompt
+  sections: [SYSTEM, USER TEMPLATE]
+  note: 运行时直接读取提示词文件的 SYSTEM 与 USER TEMPLATE 两段，代码里没有第二份副本。
+
+model:
+  name: dedup-instruct-v1
+  provider: openai-compatible
+  deployment: 客户私有化网关；本仓库不绑定厂商、不含任何外部调用，评测用离线 stub。
+  response_format: json_object
+
+parameters:
+  temperature: 0.0     # 判定任务不需要发散，取 0 保证可复现
+  top_p: 1.0
+  max_tokens: 1200     # 一对一次请求，输出约 300-500 token，留出重试余量
+
+batching:
+  granularity: 一对一次请求
+  applies_to: 仅召回层标记 needs_ai=true 的候选对
+  schema_pairs_bounds: [1, 20]
+
+variables:
+  - name: pair_json
+    type: object
+    required: true
+    description: 渲染进 user 消息的候选对 JSON（candidate_id、similarity、match_rules、a、b）
+    side_fields: [registered_name, normalized_name, industry, city, scale, website_domain, scope_summary, source_channel]
+    pair_fields: [similarity, match_rules]
+  - name: pair_json.a / pair_json.b
+    type: object
+    required: true
+    description: 两侧企业记录，字段相同；缺字段用空字符串表示，不传 null
+
+excluded_from_prompt:
+  - 统一社会信用代码（由后置校验使用，模型不可见）
+  - 联系人姓名 / 手机号 / 邮箱 / 微信号 / 身份证号
+  - 客户内部主键与业务员备注
+
+output_schema: schema/lead_dedup.output.schema.json
+example_output: schema/example_output.json
+
+guards:
+  uscc_conflict: 两侧代码都存在且不同时，same_entity 强制降级为 uncertain（见 postcheck.py）
+  no_delete: 只产出建议，不含任何删除/清空动作
+  review_level: L1
+  pii: 请求体与模型输出各扫一次联系人信息

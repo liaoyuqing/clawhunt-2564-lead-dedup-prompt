@@ -1,0 +1,50 @@
+{
+  "pairs": [
+    {
+      "candidate_id": "cand-0001",
+      "relation": "same_entity",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "field": "normalized_name",
+          "a_value": "厦门鹭屿供应链管理有限公司",
+          "b_value": "厦门鹭屿供应链管理有限公司",
+          "reason": "归一名完全一致"
+        },
+        {
+          "field": "website_domain",
+          "a_value": "luyu-sc.example",
+          "b_value": "luyu-sc.example",
+          "reason": "官网域名一致"
+        }
+      ],
+      "suggested_action": "merge"
+    },
+    {
+      "candidate_id": "cand-0011",
+      "relation": "affiliated",
+      "confidence": 0.83,
+      "evidence": [
+        {
+          "field": "normalized_name",
+          "a_value": "厦门鹭屿控股集团有限公司",
+          "b_value": "厦门鹭屿冷链物流有限公司",
+          "reason": "字号同为鹭屿，一侧为控股集团"
+        },
+        {
+          "field": "industry",
+          "a_value": "投资与控股",
+          "b_value": "冷链物流",
+          "reason": "行业不同，指向集团内不同板块"
+        },
+        {
+          "field": "website_domain",
+          "a_value": "luyu-group.example",
+          "b_value": "luyu-cold.example",
+          "reason": "同品牌不同站点"
+        }
+      ],
+      "suggested_action": "link"
+    }
+  ]
+}

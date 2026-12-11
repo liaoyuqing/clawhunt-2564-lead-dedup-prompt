@@ -1,0 +1,7 @@
+step 1/5 compileall     OK   19 个 .py 文件
+step 2/5 data check     OK   DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)
+step 3/5 schema replay  OK   SCHEMA REPLAY OK 30/30
+step 4/5 unit tests     OK   52 个用例通过
+step 5/5 accuracy eval  OK   29/30 = 96.67%
+
+OFFLINE OK (5/5 steps, 30 samples, schema 30/30, accuracy 29/30 = 96.67%)

@@ -1,0 +1,4 @@
+== data check ==
+command: python scripts/build_samples.py --check
+
+DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:clawhunt:lead-dedup:output:v1",
+  "title": "lead_dedup 判定输出 v1",
+  "description": "一对一次请求的模型输出。pairs 数组便于后续批量扩展，当前每次恰好 1 个元素。",
+  "type": "object",
+  "required": [
+    "pairs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pairs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/pair"
+      }
+    }
+  },
+  "$defs": {
+    "pair": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "relation",
+        "confidence",
+        "evidence",
+        "suggested_action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^cand-[0-9]{4}$"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "same_entity",
+            "affiliated",
+            "different",
+            "uncertain"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "suggested_action": {
+          "type": "string",
+          "enum": [
+            "merge",
+            "link",
+            "keep",
+            "ask"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "field",
+        "a_value",
+        "b_value",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string",
+          "enum": [
+            "registered_name",
+            "normalized_name",
+            "industry",
+            "city",
+            "scale",
+            "website_domain",
+            "scope_summary",
+            "source_channel",
+            "similarity",
+            "match_rules"
+          ],
+          "description": "引用的输入字段名；必须能在请求里找到"
+        },
+        "a_value": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "逐字摘自 a 侧该字段；为空时写「（缺失）」"
+        },
+        "b_value": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "逐字摘自 b 侧该字段；为空时写「（缺失）」"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "这条证据支撑什么"
+        }
+      }
+    }
+  }
+}

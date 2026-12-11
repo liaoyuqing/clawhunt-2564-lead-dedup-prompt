@@ -1,0 +1,4 @@
+# 运行依赖（标准库 + 一个 JSON Schema 校验库）
+# 安装：pip install -r requirements.txt
+jsonschema>=4.18,<5        # 按 schema/lead_dedup.output.schema.json 做 Draft 2020-12 校验
+pyyaml>=6,<7               # 仅供 tests/test_meta_consistency.py 校验 meta.yaml 与代码常量一致
