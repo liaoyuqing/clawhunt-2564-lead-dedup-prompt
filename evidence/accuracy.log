@@ -1,5 +1,5 @@
 == accuracy eval ==
-command: python scripts/lead_dedup.py evaluate
+command: python scripts/lead_dedup.py evaluate --generated-at 2026-12-12T00:00:00Z
 
 == lead_dedup 回归评测 ==
 prompt v1 | model dedup-instruct-v1 | endpoint offline-mock-v1 | network offline-in-process
@@ -7,7 +7,9 @@ pairs 30 | selected 30 | skipped(needs_ai=false) 0
 schema pass 30/30
 post-check downgraded 1 (cand-0029)
 defects 0 -
+sampling temperature=0.0 top_p=1.0 seed=0 response_format=json_object
 pii hits in requests 0 | records deleted 0 | actions applied 0
+value-level redactions 1 (联系人或联系方式出现在自由文本里被替换)
 
 raw   relation accuracy  28/30 = 93.33%
 final relation accuracy  29/30 = 96.67%  (floor 80%)

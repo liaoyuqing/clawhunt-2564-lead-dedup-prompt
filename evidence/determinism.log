@@ -3,9 +3,10 @@ command: python scripts/determinism_check.py
 
 == determinism check ==
 fixed generated_at 2026-01-01T00:00:00Z | pairs 30 | python 3.13.16
-evaluate() x2        IDENTICAL  rows 30  sha256 018340647de9c82e9fc138d4cfebc345f309ee6290ef1c5aac305d9ad0144078
-evaluate stdout x2   IDENTICAL  记录 17541 字节
+evaluate() x2        IDENTICAL  rows 30  sha256 690a3afdd170af3b71d47b62b62d2d166671e0f00f2f480b060978cd62a16d8c
+sampling fixed       temperature=0.0 top_p=1.0 seed=0 response_format=json_object
+evaluate stdout x2   IDENTICAL  记录 19542 字节
 build_request x2      IDENTICAL  30 对 x 2 次 = 60 条请求
 demo stdout x2        IDENTICAL
 
-DETERMINISM OK (2 runs identical, 30 pairs, sha256=018340647de9c82e9fc138d4cfebc345f309ee6290ef1c5aac305d9ad0144078)
+DETERMINISM OK (2 runs identical, 30 pairs, sha256=690a3afdd170af3b71d47b62b62d2d166671e0f00f2f480b060978cd62a16d8c)

@@ -1,0 +1,12 @@
+== adapter contract ==
+command: python -m unittest discover -s tests -p test_model_adapter.py -v
+
+test_evaluate_records_adapter_and_sampling (test_model_adapter.AdapterTest.test_evaluate_records_adapter_and_sampling) ... ok
+test_http_rejects_tampered_sampling (test_model_adapter.AdapterTest.test_http_rejects_tampered_sampling) ... ok
+test_http_transport_body_is_fixed_and_codetag_free (test_model_adapter.AdapterTest.test_http_transport_body_is_fixed_and_codetag_free) ... ok
+test_make_endpoint_names (test_model_adapter.AdapterTest.test_make_endpoint_names) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.179s
+
+OK

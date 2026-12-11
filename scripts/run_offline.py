@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""一键离线自检：编译 -> 数据一致性 -> Schema 回放 -> 准确率 -> 请求完整性 -> 单元测试 -> 可复现性。
+"""一键离线自检：编译 -> 数据一致性 -> Schema 回放 -> 准确率 -> 请求完整性 -> 脱敏 -> 原始记录校验 -> 适配器契约 -> 单元测试 -> 可复现性。
 
 全部步骤只读本地文件、不联网、不读任何凭据；末尾按步打印结果，最后一行是
 OFFLINE OK 或 OFFLINE FAIL，退出码 0 表示全绿。
@@ -19,7 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
 PY = sys.executable
-STEPS = 7
+STEPS = 10
+EVIDENCE_AT = "2026-12-12T00:00:00Z"  # 固定证据时间戳：两次 run_offline 的 accuracy-run.json 逐字节相同
 
 
 def _env() -> dict:
@@ -73,7 +74,12 @@ def main(argv: list[str] | None = None) -> int:
     replay_text = "SCHEMA REPLAY OK %s/%s" % replay.groups() if replay else "SCHEMA REPLAY FAIL"
     results.append(("schema replay", bool(replay), replay_text))
 
-    code, output = run_step("accuracy eval", [PY, "scripts/lead_dedup.py", "evaluate"], "accuracy.log", evidence)
+    code, output = run_step(
+        "accuracy eval",
+        [PY, "scripts/lead_dedup.py", "evaluate", "--generated-at", EVIDENCE_AT],
+        "accuracy.log",
+        evidence,
+    )
     accuracy = parse_accuracy(output)
     acc_text = "%s/%s = %s%%" % accuracy.groups() if accuracy else "FAILED"
     results.append(("accuracy eval", code == 0 and "ACCURACY OK" in output and accuracy is not None, acc_text))
@@ -87,6 +93,36 @@ def main(argv: list[str] | None = None) -> int:
     ran = re.search(r"Ran (\d+) tests?", output)
     completeness_text = ("%s 个用例通过（30 对 x 两侧 8 字段 + 30 条请求字节）" % ran.group(1)) if (code == 0 and ran) else "FAILED"
     results.append(("request completeness", code == 0 and bool(ran), completeness_text))
+
+    code, output = run_step(
+        "pii redaction",
+        [PY, "-m", "unittest", "discover", "-s", "tests", "-p", "test_pii_redaction.py", "-v"],
+        "pii-redaction.log",
+        evidence,
+    )
+    ran = re.search(r"Ran (\d+) tests?", output)
+    pii_text = ("%s 个用例通过（cand-0030 值级替换 + 30 条请求零命中）" % ran.group(1)) if (code == 0 and ran) else "FAILED"
+    results.append(("pii redaction", code == 0 and bool(ran), pii_text))
+
+    code, output = run_step(
+        "postcheck records",
+        [PY, "-m", "unittest", "discover", "-s", "tests", "-p", "test_postcheck_records.py", "-v"],
+        "postcheck-records.log",
+        evidence,
+    )
+    ran = re.search(r"Ran (\d+) tests?", output)
+    records_text = ("%s 个用例通过（原始记录判冲突 + 缺码告警）" % ran.group(1)) if (code == 0 and ran) else "FAILED"
+    results.append(("postcheck records", code == 0 and bool(ran), records_text))
+
+    code, output = run_step(
+        "adapter contract",
+        [PY, "-m", "unittest", "discover", "-s", "tests", "-p", "test_model_adapter.py", "-v"],
+        "model-adapter.log",
+        evidence,
+    )
+    ran = re.search(r"Ran (\d+) tests?", output)
+    adapter_text = ("%s 个用例通过（temperature=0 / seed=0 / 无 _audit）" % ran.group(1)) if (code == 0 and ran) else "FAILED"
+    results.append(("adapter contract", code == 0 and bool(ran), adapter_text))
 
     code, output = run_step("unit tests", [PY, "-m", "unittest", "discover", "-s", "tests", "-v"], "unittest.log", evidence)
     ran = re.search(r"Ran (\d+) tests?", output)
@@ -106,13 +142,14 @@ def main(argv: list[str] | None = None) -> int:
         lines.append(line)
 
     passed = sum(1 for _, ok, _ in results if ok)
+    by_name = {name: (ok, detail) for name, ok, detail in results}
     summary = "OFFLINE %s (%d/%d steps, 30 samples, schema %s, accuracy %s, determinism %s)" % (
         "OK" if passed == len(results) else "FAIL",
         passed,
         STEPS,
-        results[2][2].replace("SCHEMA REPLAY OK ", ""),
-        results[3][2],
-        "2 runs identical" if results[6][1] else "FAIL",
+        by_name["schema replay"][1].replace("SCHEMA REPLAY OK ", ""),
+        by_name["accuracy eval"][1],
+        "2 runs identical" if by_name["determinism"][0] else "FAIL",
     )
     print("")
     print(summary)

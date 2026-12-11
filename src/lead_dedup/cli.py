@@ -48,7 +48,11 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_evaluate(args: argparse.Namespace) -> int:
-    result = evaluate(record_path=args.record or None, generated_at=getattr(args, "generated_at", None))
+    result = evaluate(
+        record_path=args.record or None,
+        generated_at=getattr(args, "generated_at", None),
+        adapter=getattr(args, "adapter", "mock"),
+    )
     print(format_report(result))
     if result["accuracy"]["passed"]:
         record = Path(args.record or DEFAULT_RECORD).resolve()
@@ -70,7 +74,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
     content = response["choices"][0]["message"]["content"]
     from .postcheck import validate_output
 
-    report = validate_output(content, [pair], load_schema())
+    report = validate_output(content, [pair], load_schema(), records={str(pair["candidate_id"]): pair})
     print("== request ==")
     print(json.dumps(request, ensure_ascii=False, indent=2)[:2000])
     print("== response (mock) ==")
@@ -109,6 +113,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="固定运行记录里的 generated_at（UTC ISO8601），用于两次运行逐字节比对；"
         "未给时读环境变量 SOURCE_DATE_EPOCH，再退化为当前时间",
+    )
+    evaluate_cmd.add_argument(
+        "--adapter",
+        choices=("mock", "http"),
+        default="mock",
+        help="mock=进程内确定性 stub（离线基线）；http=OPENAI 兼容网关（需 OPENAI_BASE_URL/OPENAI_API_KEY）",
     )
     evaluate_cmd.set_defaults(func=cmd_evaluate)
 

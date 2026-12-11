@@ -26,6 +26,7 @@ from .constants import (
     RELATION_ACTIONS,
     RELATIONS,
     USCC_CONFLICT_CONFIDENCE,
+    USCC_UNAVAILABLE_CONFIDENCE,
 )
 from .privacy import find_pii
 
@@ -88,12 +89,13 @@ def _grounded(quote: str, value: str) -> bool:
     return quote in value
 
 
-def uscc_of(pair: dict, side: str) -> str:
-    return str((pair.get(side) or {}).get("uscc", "") or "").strip().upper()
+def uscc_of(record: dict, side: str) -> str:
+    """从原始记录取代码；payload 里没有 uscc，绝不能拿投影后的请求当数据源。"""
+    return str((record.get(side) or {}).get("uscc", "") or "").strip().upper()
 
 
-def uscc_conflict(pair: dict) -> bool:
-    left, right = uscc_of(pair, "a"), uscc_of(pair, "b")
+def uscc_conflict(record: dict) -> bool:
+    left, right = uscc_of(record, "a"), uscc_of(record, "b")
     return bool(left) and bool(right) and left != right
 
 
@@ -113,8 +115,19 @@ def _destructive_paths(obj, path: str = "") -> list[str]:
     return hits
 
 
-def validate_output(text: str, batch: list[dict], schema: dict | None = None) -> dict:
-    """校验一次模型回复，返回带缺陷、调整与复核队列的报告。"""
+def validate_output(
+    text: str,
+    batch: list[dict],
+    schema: dict | None = None,
+    records: dict[str, dict] | None = None,
+) -> dict:
+    """校验一次模型回复，返回带缺陷、调整与复核队列的报告。
+
+    records 是「原始记录」映射（candidate_id -> 含两侧 uscc 的记录），与模型请求
+    完全独立：模型侧只有脱敏后的 8 字段 payload，代码冲突判定只读原始记录。
+    调用方只给 payload、不给 records 时不会静默通过——报告会带
+    record_context_missing(warn) 告警，提示代码冲突无法核验。
+    """
     schema = schema or load_schema()
     batch_by_id = {str(pair["candidate_id"]): pair for pair in batch}
     report: dict = {
@@ -136,6 +149,13 @@ def validate_output(text: str, batch: list[dict], schema: dict | None = None) ->
         },
         "guarantees": {"records_deleted": 0, "applied_actions": 0, "db_writes": 0},
     }
+    if records is None:
+        report["notices"].append({
+            "code": "record_context_missing",
+            "severity": "warn",
+            "candidate_id": "",
+            "detail": "未传入原始记录，无法核验两侧识别码冲突；本次结果不得视为冲突校验通过",
+        })
 
     try:
         obj, flags = parse_model_json(text)
@@ -182,7 +202,8 @@ def validate_output(text: str, batch: list[dict], schema: dict | None = None) ->
         if pair is None:
             report["defects"].append({"code": "unknown_candidate", "candidate_id": cid, "detail": "输出里出现请求之外的 candidate_id"})
             continue
-        normalized = _normalize_entry(entry, pair, report)
+        record = (records or {}).get(cid)
+        normalized = _normalize_entry(entry, pair, report, record)
         if normalized is not None:
             report["pairs"].append(normalized)
 
@@ -208,8 +229,11 @@ def validate_output(text: str, batch: list[dict], schema: dict | None = None) ->
     return report
 
 
-def _normalize_entry(entry: dict, pair: dict, report: dict) -> dict | None:
-    """单条 pair 的语义校验、AC2 降级与动作一致性检查。"""
+def _normalize_entry(entry: dict, pair: dict, report: dict, record: dict | None = None) -> dict | None:
+    """单条 pair 的语义校验、AC2 降级与动作一致性检查。
+
+    record 是原始记录（含代码），与 pair（输入字段，用于证据落地比对）分开传入。
+    """
     cid = str(entry.get("candidate_id"))
     relation = entry.get("relation")
     action = entry.get("suggested_action")
@@ -266,6 +290,11 @@ def _normalize_entry(entry: dict, pair: dict, report: dict) -> dict | None:
         report["defects"].append({"code": "evidence_empty", "candidate_id": cid, "detail": "没有一条可落地的证据"})
     report["stats"]["evidence_items"] += len(grounded)
 
+    codes_known = False
+    if record is not None:
+        left_code, right_code = uscc_of(record, "a"), uscc_of(record, "b")
+        codes_known = bool(left_code) and bool(right_code)
+    conflict = bool(record is not None) and uscc_conflict(record)
     result = {
         "candidate_id": cid,
         "relation": relation,
@@ -273,10 +302,12 @@ def _normalize_entry(entry: dict, pair: dict, report: dict) -> dict | None:
         "evidence": grounded,
         "suggested_action": action,
         "raw_relation": relation,
-        "uscc_conflict": uscc_conflict(pair),
+        "uscc_conflict": conflict,
+        "codes_known": codes_known,
+        "record_context": record is not None,
     }
 
-    if result["uscc_conflict"] and relation == "same_entity":
+    if conflict and relation == "same_entity":
         result["relation"] = "uncertain"
         result["suggested_action"] = "ask"
         result["confidence"] = round(min(confidence, USCC_CONFLICT_CONFIDENCE), 2)
@@ -294,7 +325,17 @@ def _normalize_entry(entry: dict, pair: dict, report: dict) -> dict | None:
             "code": "uscc_conflict_downgraded",
             "severity": "warn",
             "candidate_id": cid,
-            "detail": "信用代码 %s / %s 不同，same_entity 强制降级为 uncertain，动作改为 ask" % (uscc_of(pair, "a"), uscc_of(pair, "b")),
+            "detail": "信用代码 %s / %s 不同，same_entity 强制降级为 uncertain，动作改为 ask" % (uscc_of(record, "a"), uscc_of(record, "b")),
+        })
+
+    elif record is not None and not codes_known and relation == "same_entity":
+        result["confidence"] = round(min(confidence, USCC_UNAVAILABLE_CONFIDENCE), 2)
+        result["suggested_action"] = "ask"
+        report["notices"].append({
+            "code": "uscc_unavailable",
+            "severity": "info",
+            "candidate_id": cid,
+            "detail": "两侧识别码至少一侧缺失，无法核验是否冲突；relation 保持模型值，confidence 上限 %.2f，动作改为 ask" % USCC_UNAVAILABLE_CONFIDENCE,
         })
 
     allowed = RELATION_ACTIONS[result["relation"]]

@@ -72,9 +72,16 @@ class DataIntegrityTest(unittest.TestCase):
         self.assertLessEqual(worst, 200)
 
     def test_no_pii_anywhere_in_data(self) -> None:
-        for path in (ROOT / "data" / "pairs.jsonl", labels_path()):
-            hits = find_pii(path.read_text(encoding="utf-8"))
-            self.assertEqual([], hits, msg=str(path.name))
+        # cand-0030 是唯一一条「故意把联系人信息混进自由文本」的脱敏样例；
+        # 其余 29 条不得含任何电话/邮箱/证件号。
+        for pair in self.pairs:
+            hits = find_pii(json.dumps(pair, ensure_ascii=False))
+            if pair["candidate_id"] == "cand-0030":
+                self.assertTrue(hits, msg="脱敏样例必须真的含敏感值才能测到替换")
+                self.assertIn("王小明", pair["a"]["scope_summary"])
+            else:
+                self.assertEqual([], hits, msg=pair["candidate_id"])
+        self.assertEqual([], find_pii("\n".join(json.dumps(label, ensure_ascii=False) for label in self.labels)))
 
     def test_name_to_code_is_consistent(self) -> None:
         seen: dict[str, set] = {}

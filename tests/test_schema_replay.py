@@ -48,7 +48,7 @@ class SchemaReplayTest(unittest.TestCase):
         example = json.loads((ROOT / "schema" / "example_output.json").read_text(encoding="utf-8"))
         self.assertEqual([], schema_errors(example, self.schema))
         batch = [pair for pair in self.pairs if pair["candidate_id"] in ("cand-0001", "cand-0011")]
-        report = validate_output(json.dumps(example, ensure_ascii=False), batch, self.schema)
+        report = validate_output(json.dumps(example, ensure_ascii=False), batch, self.schema, records={pair["candidate_id"]: pair for pair in batch})
         self.assertTrue(report["ok"], msg=report["defects"])
         self.assertEqual(["merge", "link"], [item["suggested_action"] for item in report["pairs"]])
 

@@ -44,6 +44,7 @@ class PromptFileTest(unittest.TestCase):
         self.assertEqual(constants.MODEL_NAME, meta["model"]["name"])
         self.assertEqual(constants.TEMPERATURE, float(meta["parameters"]["temperature"]))
         self.assertEqual(constants.TOP_P, float(meta["parameters"]["top_p"]))
+        self.assertEqual(constants.SEED, int(meta["parameters"]["seed"]))
         self.assertEqual(constants.MAX_TOKENS, int(meta["parameters"]["max_tokens"]))
         self.assertEqual("prompt/lead_dedup_v1.md", meta["runtime"]["entry"])
         self.assertTrue((ROOT / meta["output_schema"]).is_file())

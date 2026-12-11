@@ -1,0 +1,13 @@
+== postcheck records ==
+command: python -m unittest discover -s tests -p test_postcheck_records.py -v
+
+test_codes_differ_hint_matches_raw_records (test_postcheck_records.RecordsContractTest.test_codes_differ_hint_matches_raw_records) ... ok
+test_missing_code_keeps_relation_but_caps_confidence (test_postcheck_records.RecordsContractTest.test_missing_code_keeps_relation_but_caps_confidence) ... ok
+test_payload_has_no_codes_but_record_still_downgrades (test_postcheck_records.RecordsContractTest.test_payload_has_no_codes_but_record_still_downgrades) ... ok
+test_payload_only_without_records_is_flagged (test_postcheck_records.RecordsContractTest.test_payload_only_without_records_is_flagged) ... ok
+test_same_codes_keep_same_entity (test_postcheck_records.RecordsContractTest.test_same_codes_keep_same_entity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.165s
+
+OK

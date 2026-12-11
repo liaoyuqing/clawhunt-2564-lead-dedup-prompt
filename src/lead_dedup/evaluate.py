@@ -12,8 +12,9 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .constants import MODEL_NAME, PROMPT_VERSION, RELATIONS
+from .constants import MODEL_NAME, PROMPT_VERSION, RELATIONS, SAMPLING
 from .mock_model import MockEndpoint
+from .model_adapter import make_endpoint
 from .postcheck import DEFAULT_SCHEMA, load_schema, validate_output
 from .request_builder import build_request, load_pairs, load_prompt, select_needs_ai
 
@@ -59,7 +60,8 @@ def run_batch(pairs: list[dict], endpoint=None, prompt: dict | None = None, sche
         request = build_request(pair, prompt)
         response = endpoint.complete(request)
         content = response["choices"][0]["message"]["content"]
-        report = validate_output(content, [pair], schema)
+        # 后置校验同时拿到原始记录：代码冲突判定只读原始记录，不读投影 payload。
+        report = validate_output(content, [pair], schema, records={str(pair["candidate_id"]): pair})
         reports.append(report)
         entry = report["pairs"][0] if report["pairs"] else None
         rows.append({
@@ -76,6 +78,8 @@ def run_batch(pairs: list[dict], endpoint=None, prompt: dict | None = None, sche
             "defects": [defect["code"] for defect in report["defects"]],
             "request_bytes": request["_audit"]["request_bytes"],
             "dropped_fields": request["_audit"]["dropped_fields"],
+            "redactions": request["_audit"]["redaction_count"],
+            "codes_differ_hint": request["_audit"]["codes_differ_hint"],
             "pii_hits": request["_audit"]["pii_hits"],
         })
     return {"rows": rows, "reports": reports}
@@ -88,12 +92,13 @@ def evaluate(
     schema: dict | None = None,
     record_path: str | Path | None = None,
     generated_at: str | None = None,
+    adapter: str = "mock",
 ) -> dict:
     pairs = load_pairs(pairs_path or PAIRS_PATH)
     labels = load_labels(labels_path or LABELS_PATH)
     selected, skipped = select_needs_ai(pairs)
     schema = schema or load_schema()
-    endpoint = endpoint or MockEndpoint()
+    endpoint = endpoint or make_endpoint(adapter)
 
     batch = run_batch(selected, endpoint=endpoint, schema=schema)
     rows = batch["rows"]
@@ -128,7 +133,9 @@ def evaluate(
         "prompt_version": PROMPT_VERSION,
         "model": MODEL_NAME,
         "endpoint": getattr(endpoint, "name", type(endpoint).__name__),
-        "network": "offline-in-process",
+        "adapter": str(adapter),
+        "network": "offline-in-process" if adapter == "mock" else "http-openai-compatible",
+        "sampling": dict(SAMPLING),
         "counts": {
             "pairs": len(pairs),
             "selected": len(selected),
@@ -137,6 +144,7 @@ def evaluate(
             "adjusted": len(adjusted),
             "defect_codes": defects,
             "pii_hits_total": sum(row["pii_hits"] for row in rows),
+            "redactions_total": sum(row["redactions"] for row in rows),
             "records_deleted": 0,
             "applied_actions": 0,
         },
@@ -170,8 +178,11 @@ def format_report(result: dict) -> str:
         "schema pass %d/%d" % (counts["schema_pass"], counts["selected"]),
         "post-check downgraded %d (%s)" % (counts["adjusted"], ", ".join(result["adjusted_candidates"]) or "-"),
         "defects %d %s" % (len(counts["defect_codes"]), sorted(set(counts["defect_codes"])) or "-"),
+        "sampling temperature=%.1f top_p=%.1f seed=%d response_format=%s"
+        % (result["sampling"]["temperature"], result["sampling"]["top_p"], result["sampling"]["seed"], result["sampling"]["response_format"]),
         "pii hits in requests %d | records deleted %d | actions applied %d"
         % (counts["pii_hits_total"], counts["records_deleted"], counts["applied_actions"]),
+        "value-level redactions %d (联系人或联系方式出现在自由文本里被替换)" % counts.get("redactions_total", 0),
         "",
         "raw   relation accuracy  %d/%d = %.2f%%"
         % (accuracy["raw"]["correct"], accuracy["raw"]["total"], accuracy["raw"]["value"] * 100),

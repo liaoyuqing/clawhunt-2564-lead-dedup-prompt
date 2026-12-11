@@ -8,7 +8,9 @@ pairs 30 | selected 30 | skipped(needs_ai=false) 0
 schema pass 30/30
 post-check downgraded 1 (cand-0029)
 defects 0 -
+sampling temperature=0.0 top_p=1.0 seed=0 response_format=json_object
 pii hits in requests 0 | records deleted 0 | actions applied 0
+value-level redactions 1 (联系人或联系方式出现在自由文本里被替换)
 
 raw   relation accuracy  28/30 = 93.33%
 final relation accuracy  29/30 = 96.67%  (floor 80%)
@@ -36,6 +38,10 @@ test_meta_matches_code_constants (test_meta_consistency.PromptFileTest.test_meta
 test_system_text_covers_four_relations (test_meta_consistency.PromptFileTest.test_system_text_covers_four_relations) ... ok
 test_system_text_does_not_mention_credit_code_field (test_meta_consistency.PromptFileTest.test_system_text_does_not_mention_credit_code_field) ... ok
 test_user_template_has_single_placeholder (test_meta_consistency.PromptFileTest.test_user_template_has_single_placeholder) ... ok
+test_evaluate_records_adapter_and_sampling (test_model_adapter.AdapterTest.test_evaluate_records_adapter_and_sampling) ... ok
+test_http_rejects_tampered_sampling (test_model_adapter.AdapterTest.test_http_rejects_tampered_sampling) ... ok
+test_http_transport_body_is_fixed_and_codetag_free (test_model_adapter.AdapterTest.test_http_transport_body_is_fixed_and_codetag_free) ... ok
+test_make_endpoint_names (test_model_adapter.AdapterTest.test_make_endpoint_names) ... ok
 test_action_delete_is_rejected (test_no_delete.NoDeleteTest.test_action_delete_is_rejected) ... ok
 test_action_enum_has_no_delete (test_no_delete.NoDeleteTest.test_action_enum_has_no_delete) ... ok
 test_delete_wording_in_reason_is_rejected (test_no_delete.NoDeleteTest.test_delete_wording_in_reason_is_rejected) ... ok
@@ -43,6 +49,10 @@ test_extra_delete_flag_is_rejected (test_no_delete.NoDeleteTest.test_extra_delet
 test_pipeline_declares_zero_side_effects (test_no_delete.NoDeleteTest.test_pipeline_declares_zero_side_effects) ... ok
 test_relation_delete_is_rejected (test_no_delete.NoDeleteTest.test_relation_delete_is_rejected) ... ok
 test_source_tree_has_no_destructive_sql (test_no_delete.NoDeleteTest.test_source_tree_has_no_destructive_sql) ... ok
+test_cand_0030_request_has_no_contact_values (test_pii_redaction.ValueRedactionTest.test_cand_0030_request_has_no_contact_values) ... ok
+test_free_text_is_redacted_but_field_set_is_unchanged (test_pii_redaction.ValueRedactionTest.test_free_text_is_redacted_but_field_set_is_unchanged) ... ok
+test_pii_in_free_text_after_redaction_still_fails_closed (test_pii_redaction.ValueRedactionTest.test_pii_in_free_text_after_redaction_still_fails_closed) ... ok
+test_thirty_requests_are_clean_and_audited (test_pii_redaction.ValueRedactionTest.test_thirty_requests_are_clean_and_audited) ... ok
 test_duplicate_candidate_is_a_defect (test_pipeline_filter.CoverageTest.test_duplicate_candidate_is_a_defect) ... ok
 test_markdown_fence_is_stripped (test_pipeline_filter.CoverageTest.test_markdown_fence_is_stripped) ... ok
 test_missing_candidate_is_a_defect (test_pipeline_filter.CoverageTest.test_missing_candidate_is_a_defect) ... ok
@@ -54,8 +64,14 @@ test_conflict_does_not_touch_affiliated (test_postcheck_ac2.UsccConflictTest.tes
 test_conflict_downgrades_same_entity_to_uncertain (test_postcheck_ac2.UsccConflictTest.test_conflict_downgrades_same_entity_to_uncertain) ... ok
 test_conflict_is_reported_at_validation_layer (test_postcheck_ac2.UsccConflictTest.test_conflict_is_reported_at_validation_layer) ... ok
 test_missing_code_does_not_downgrade (test_postcheck_ac2.UsccConflictTest.test_missing_code_does_not_downgrade) ... ok
+test_payload_only_is_explicitly_flagged (test_postcheck_ac2.UsccConflictTest.test_payload_only_is_explicitly_flagged) ... ok
 test_real_sample_cand_0029_is_downgraded (test_postcheck_ac2.UsccConflictTest.test_real_sample_cand_0029_is_downgraded) ... ok
 test_same_code_keeps_same_entity (test_postcheck_ac2.UsccConflictTest.test_same_code_keeps_same_entity) ... ok
+test_codes_differ_hint_matches_raw_records (test_postcheck_records.RecordsContractTest.test_codes_differ_hint_matches_raw_records) ... ok
+test_missing_code_keeps_relation_but_caps_confidence (test_postcheck_records.RecordsContractTest.test_missing_code_keeps_relation_but_caps_confidence) ... ok
+test_payload_has_no_codes_but_record_still_downgrades (test_postcheck_records.RecordsContractTest.test_payload_has_no_codes_but_record_still_downgrades) ... ok
+test_payload_only_without_records_is_flagged (test_postcheck_records.RecordsContractTest.test_payload_only_without_records_is_flagged) ... ok
+test_same_codes_keep_same_entity (test_postcheck_records.RecordsContractTest.test_same_codes_keep_same_entity) ... ok
 test_contact_keys_are_dropped_not_sent (test_privacy.PrivacyTest.test_contact_keys_are_dropped_not_sent) ... ok
 test_pii_smuggled_into_scope_summary_fails_closed (test_privacy.PrivacyTest.test_pii_smuggled_into_scope_summary_fails_closed) ... ok
 test_request_shape (test_privacy.PrivacyTest.test_request_shape) ... ok
@@ -75,6 +91,6 @@ test_thirty_pairs_all_pass_schema (test_schema_replay.SchemaReplayTest.test_thir
 test_thirty_pairs_have_no_semantic_defect (test_schema_replay.SchemaReplayTest.test_thirty_pairs_have_no_semantic_defect) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 0.394s
+Ran 70 tests in 0.490s
 
 OK

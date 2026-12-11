@@ -1,0 +1,12 @@
+== pii redaction ==
+command: python -m unittest discover -s tests -p test_pii_redaction.py -v
+
+test_cand_0030_request_has_no_contact_values (test_pii_redaction.ValueRedactionTest.test_cand_0030_request_has_no_contact_values) ... ok
+test_free_text_is_redacted_but_field_set_is_unchanged (test_pii_redaction.ValueRedactionTest.test_free_text_is_redacted_but_field_set_is_unchanged) ... ok
+test_pii_in_free_text_after_redaction_still_fails_closed (test_pii_redaction.ValueRedactionTest.test_pii_in_free_text_after_redaction_still_fails_closed) ... ok
+test_thirty_requests_are_clean_and_audited (test_pii_redaction.ValueRedactionTest.test_thirty_requests_are_clean_and_audited) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.035s
+
+OK

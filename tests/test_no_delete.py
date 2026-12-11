@@ -30,7 +30,7 @@ class NoDeleteTest(unittest.TestCase):
             "suggested_action": "merge",
         }
         mutate(entry)
-        return validate_output(json.dumps({"pairs": [entry]}, ensure_ascii=False), [self.pair], self.schema)
+        return validate_output(json.dumps({"pairs": [entry]}, ensure_ascii=False), [self.pair], self.schema, records={self.pair["candidate_id"]: self.pair})
 
     def test_action_enum_has_no_delete(self) -> None:
         self.assertNotIn("delete", ACTIONS)

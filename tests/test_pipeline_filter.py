@@ -61,20 +61,20 @@ class CoverageTest(unittest.TestCase):
 
     def test_missing_candidate_is_a_defect(self) -> None:
         text = json.dumps({"pairs": [entry("cand-0001")]})
-        report = validate_output(text, self.pairs, self.schema)
+        report = validate_output(text, self.pairs, self.schema, records={pair["candidate_id"]: pair for pair in self.pairs})
         codes = [defect["code"] for defect in report["defects"]]
         self.assertIn("missing_candidate", codes)
         self.assertFalse(report["ok"])
 
     def test_unknown_candidate_is_a_defect(self) -> None:
         text = json.dumps({"pairs": [entry("cand-0001"), entry("cand-0002"), entry("cand-0777")]})
-        report = validate_output(text, self.pairs, self.schema)
+        report = validate_output(text, self.pairs, self.schema, records={pair["candidate_id"]: pair for pair in self.pairs})
         codes = [defect["code"] for defect in report["defects"]]
         self.assertIn("unknown_candidate", codes)
 
     def test_duplicate_candidate_is_a_defect(self) -> None:
         text = json.dumps({"pairs": [entry("cand-0001"), entry("cand-0001"), entry("cand-0002")]})
-        report = validate_output(text, self.pairs, self.schema)
+        report = validate_output(text, self.pairs, self.schema, records={pair["candidate_id"]: pair for pair in self.pairs})
         codes = [defect["code"] for defect in report["defects"]]
         self.assertIn("duplicate_candidate", codes)
 
@@ -85,14 +85,14 @@ class CoverageTest(unittest.TestCase):
         bad["suggested_action"] = "keep"
         bad["confidence"] = 0.8
         bad["evidence"] = [{"field": "normalized_name", "a_value": "完全不存在的名称", "b_value": "完全不存在的名称", "reason": "编造"}]
-        report = validate_output(json.dumps({"pairs": [bad]}), [pair], self.schema)
+        report = validate_output(json.dumps({"pairs": [bad]}), [pair], self.schema, records={pair["candidate_id"]: pair})
         codes = [defect["code"] for defect in report["defects"]]
         self.assertIn("evidence_not_grounded", codes)
 
     def test_markdown_fence_is_stripped(self) -> None:
         pair = self.pairs[0]
         text = "```json\n" + json.dumps({"pairs": [entry(pair["candidate_id"])]}) + "\n```"
-        report = validate_output(text, [pair], self.schema)
+        report = validate_output(text, [pair], self.schema, records={pair["candidate_id"]: pair})
         self.assertTrue(report["schema_ok"])
         self.assertIn("code_fence_stripped", [notice["code"] for notice in report["notices"]])
 

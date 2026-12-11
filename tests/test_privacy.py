@@ -51,7 +51,8 @@ class PrivacyTest(unittest.TestCase):
 
     def test_pii_smuggled_into_scope_summary_fails_closed(self) -> None:
         pair = json.loads(json.dumps(self.pairs[0]))
-        pair["a"]["scope_summary"] = "供应链管理服务；联系人 %s %s；" % (CONTACT_NAME, PHONE)
+        # 未登记为联系人字段的陌生手机号：值级脱敏无从替换，必须在发送前拒发。
+        pair["a"]["scope_summary"] = "供应链管理服务；备用电话 13800009999；"
         with self.assertRaises(PIILeakError):
             build_request(pair, self.prompt)
 

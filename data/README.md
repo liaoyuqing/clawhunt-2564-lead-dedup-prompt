@@ -21,7 +21,7 @@
 | `match_rules` | string[] | 命中的召回规则，只覆盖传入模型的字段（不含信用代码比较） |
 | `a` / `b` | object | 两侧企业记录，字段相同 |
 
-每侧 8 个字段：`registered_name`、`normalized_name`、`industry`、`city`、`scale`、`website_domain`、`scope_summary`（≤200 字）、`source_channel`；另有 `uscc` 只留在系统侧，不进入提示词。
+每侧 8 个字段：`registered_name`、`normalized_name`、`industry`、`city`、`scale`、`website_domain`、`scope_summary`（≤200 字）、`source_channel`；另有 `uscc` 只留在系统侧，不进入提示词。`cand-0030` 的 a 侧还带 `contact_name` / `phone` / `email` / `wechat` 四个联系人字段，且 `scope_summary` 里重复出现同值文本；请求构造时按值替换为 `[已隐去]` 并计数，投影后的 payload 仍只有上述 8 键。候选对级另有派生布尔 `codes_differ_hint`（两侧有码且不同 True、相同 False、任一缺码 None），不含代码本身。
 
 ## 3 标注字段
 
@@ -48,7 +48,7 @@
 | `cand-0012` / `cand-0015` | 分公司 / 办事处：名称含分支机构标记，应判 affiliated |
 | `cand-0023` / `cand-0026` / `cand-0028` | 同音字、形近字：应判 different |
 | `cand-0029` | 两侧名称与官网一致但代码不同（名录串号）：标注 uncertain，验证 AC2 强制降级 |
-| `cand-0030` | 一侧只剩名称：关键字段缺失，应判 uncertain |
+| `cand-0030` | 一侧只剩名称：关键字段缺失，应判 uncertain；同时该侧混入联系人姓名 / 手机 / 邮箱 / 微信，请求构造时值级替换为 `[已隐去]`（`tests/test_pii_redaction.py`） |
 
 ## 6 重新生成
 

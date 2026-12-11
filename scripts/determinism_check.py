@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from lead_dedup.constants import SAMPLING  # noqa: E402
 from lead_dedup.evaluate import evaluate  # noqa: E402
 from lead_dedup.request_builder import build_request, load_pairs, load_prompt  # noqa: E402
 
@@ -105,6 +106,10 @@ def check_evaluate_twice(tmpdir: Path) -> tuple[str | None, str, int]:
         return "evaluate() 两次结构化结果不同：%s" % structured, digest, len(results[0]["rows"])
     if results[0]["generated_at"] != FIXED_AT:
         return "generated_at 未被固定（实际 %r）" % results[0]["generated_at"], digest, len(results[0]["rows"])
+    if results[0]["sampling"] != SAMPLING:
+        return "采样契约与常量不一致：%r" % (results[0]["sampling"],), digest, len(results[0]["rows"])
+    if not any(row["redactions"] for row in results[0]["rows"]):
+        return "没有任何值级脱敏记录，cand-0030 的脱敏样例未被覆盖", digest, len(results[0]["rows"])
     return None, digest, len(results[0]["rows"])
 
 
@@ -142,6 +147,9 @@ def main() -> int:
         if error:
             failures.append(error)
         print("evaluate() x2        %s  rows %d  sha256 %s" % ("IDENTICAL" if not error else "DIFF", rows, digest))
+        print("sampling fixed       temperature=%.1f top_p=%.1f seed=%d response_format=%s" % (
+            SAMPLING["temperature"], SAMPLING["top_p"], SAMPLING["seed"], SAMPLING["response_format"],
+        ))
 
         cli_record = tmpdir / "cli-evaluate.json"
         error = check_same_stdout("lead_dedup.py evaluate", ["scripts/lead_dedup.py", "evaluate", "--record", str(cli_record), "--generated-at", FIXED_AT])

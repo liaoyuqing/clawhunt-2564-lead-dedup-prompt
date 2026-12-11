@@ -1,10 +1,17 @@
 {
-  "generated_at": "2026-12-11T16:49:13Z",
+  "generated_at": "2026-12-12T00:00:00Z",
   "task": "lead_dedup",
   "prompt_version": "v1",
   "model": "dedup-instruct-v1",
   "endpoint": "offline-mock-v1",
+  "adapter": "mock",
   "network": "offline-in-process",
+  "sampling": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "response_format": "json_object"
+  },
   "counts": {
     "pairs": 30,
     "selected": 30,
@@ -13,6 +20,7 @@
     "adjusted": 1,
     "defect_codes": [],
     "pii_hits_total": 0,
+    "redactions_total": 1,
     "records_deleted": 0,
     "applied_actions": 0
   },
@@ -90,10 +98,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4354,
+      "request_bytes": 4932,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -111,10 +121,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4333,
+      "request_bytes": 4911,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -132,10 +144,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4274,
+      "request_bytes": 4852,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": false,
@@ -153,10 +167,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4294,
+      "request_bytes": 4872,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -174,10 +190,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4273,
+      "request_bytes": 4851,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -195,10 +213,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4241,
+      "request_bytes": 4819,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -216,10 +236,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4217,
+      "request_bytes": 4795,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -237,10 +259,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4214,
+      "request_bytes": 4792,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -258,10 +282,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4226,
+      "request_bytes": 4804,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -279,10 +305,12 @@
       "adjusted": false,
       "uscc_conflict": false,
       "defects": [],
-      "request_bytes": 4278,
+      "request_bytes": 4856,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": false,
       "pii_hits": 0,
       "label": "same_entity",
       "raw_correct": true,
@@ -300,10 +328,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4139,
+      "request_bytes": 4716,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -321,10 +351,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4347,
+      "request_bytes": 4924,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -342,10 +374,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4161,
+      "request_bytes": 4738,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -363,10 +397,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4176,
+      "request_bytes": 4753,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -384,10 +420,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4267,
+      "request_bytes": 4844,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -405,10 +443,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4150,
+      "request_bytes": 4727,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -426,10 +466,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4157,
+      "request_bytes": 4734,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -447,10 +489,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4246,
+      "request_bytes": 4823,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -468,10 +512,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4313,
+      "request_bytes": 4890,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -489,10 +535,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4199,
+      "request_bytes": 4776,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "affiliated",
       "raw_correct": true,
@@ -510,10 +558,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4201,
+      "request_bytes": 4778,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -531,10 +581,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4123,
+      "request_bytes": 4700,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -552,10 +604,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4188,
+      "request_bytes": 4765,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -573,10 +627,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4100,
+      "request_bytes": 4677,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -594,10 +650,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4178,
+      "request_bytes": 4755,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -615,10 +673,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4197,
+      "request_bytes": 4774,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -636,10 +696,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4198,
+      "request_bytes": 4775,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -657,10 +719,12 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4201,
+      "request_bytes": 4778,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "different",
       "raw_correct": true,
@@ -678,10 +742,12 @@
       "adjusted": true,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 4283,
+      "request_bytes": 4860,
       "dropped_fields": [
         "uscc"
       ],
+      "redactions": 0,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "uncertain",
       "raw_correct": false,
@@ -699,10 +765,16 @@
       "adjusted": false,
       "uscc_conflict": true,
       "defects": [],
-      "request_bytes": 3969,
+      "request_bytes": 4578,
       "dropped_fields": [
-        "uscc"
+        "contact_name",
+        "email",
+        "phone",
+        "uscc",
+        "wechat"
       ],
+      "redactions": 1,
+      "codes_differ_hint": true,
       "pii_hits": 0,
       "label": "uncertain",
       "raw_correct": true,

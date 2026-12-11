@@ -1,9 +1,12 @@
-step 1/7 compileall          OK   21 个 .py 文件
-step 2/7 data check          OK   DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)
-step 3/7 schema replay       OK   SCHEMA REPLAY OK 30/30
-step 4/7 accuracy eval       OK   29/30 = 96.67%
-step 5/7 request completeness OK   4 个用例通过（30 对 x 两侧 8 字段 + 30 条请求字节）
-step 6/7 unit tests          OK   56 个用例通过
-step 7/7 determinism         OK   2 runs identical (30 pairs, sha256 018340647de9)
+step 1/10 compileall          OK   25 个 .py 文件
+step 2/10 data check          OK   DATA OK (30 pairs, 30 labels, affiliated=10, different=8, same_entity=10, uncertain=2)
+step 3/10 schema replay       OK   SCHEMA REPLAY OK 30/30
+step 4/10 accuracy eval       OK   29/30 = 96.67%
+step 5/10 request completeness OK   4 个用例通过（30 对 x 两侧 8 字段 + 30 条请求字节）
+step 6/10 pii redaction       OK   4 个用例通过（cand-0030 值级替换 + 30 条请求零命中）
+step 7/10 postcheck records   OK   5 个用例通过（原始记录判冲突 + 缺码告警）
+step 8/10 adapter contract    OK   4 个用例通过（temperature=0 / seed=0 / 无 _audit）
+step 9/10 unit tests          OK   70 个用例通过
+step 10/10 determinism         OK   2 runs identical (30 pairs, sha256 690a3afdd170)
 
-OFFLINE OK (7/7 steps, 30 samples, schema 30/30, accuracy 29/30 = 96.67%, determinism 2 runs identical)
+OFFLINE OK (10/10 steps, 30 samples, schema 30/30, accuracy 29/30 = 96.67%, determinism 2 runs identical)
